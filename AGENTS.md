@@ -38,9 +38,9 @@ topic: AI agents                  # the chip next to the note number
 draft: true                       # optional: never built, except by npm run dev
 numbered: false                   # optional: no "No. NN", not on the homepage receipt
 feed: false                       # optional: left out of the RSS feed, the one place a note's date shows
-commands:                         # optional: printed as a "Commands used" receipt
-  - label: "What it does"
-    value: "the command"
+commands:                         # optional: a "Commands used" receipt, shown only when the note has a ## section
+  - label: "the command"          # left side
+    value: "Verify"               # right side: one short word, it does not wrap
 ---
 ```
 
