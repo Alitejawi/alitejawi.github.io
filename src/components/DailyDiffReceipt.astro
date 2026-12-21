@@ -109,6 +109,11 @@ import { site } from '../data/site';
     .printer {
       display: none;
     }
+
+    /* Paper cannot scroll, so the receipt must not wait inside the printer. */
+    .paper {
+      transform: none !important;
+    }
   }
 
   .brief-figure {

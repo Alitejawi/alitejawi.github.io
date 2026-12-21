@@ -34,11 +34,6 @@ export async function decodeIn(element: HTMLElement, name: Decoding, run: RunOpt
   effect.destroy();
 }
 
-/** Shows the hidden text without the effect, for when this file could not load. */
-export function giveUp(name: Decoding) {
-  release(name);
-}
-
 /**
  * For the README note: returns a function that decodes the note's text each time it opens.
  * `onHidden` runs once the effect holds the text, so the note can drop its own hiding rule.
