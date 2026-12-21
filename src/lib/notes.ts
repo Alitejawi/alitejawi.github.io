@@ -21,7 +21,7 @@ export function dayIn(timeZone: string, date: Date): string {
 
 /**
  * A note goes live on the calendar day of its date, in the site's time zone. The hour does
- * not count: the morning deploy runs before most notes' times. A draft never goes live.
+ * not count: a deploy can run before the note's time. A draft never goes live.
  */
 export function isPublished(data: { date: Date; draft?: boolean }, now: Date, timeZone: string): boolean {
   return !data.draft && dayIn(timeZone, data.date) <= dayIn(timeZone, now);

@@ -9,8 +9,9 @@ on:
       - README.md
       - LICENSE
 
-  # Notes dated today go live with this morning build (08:02 in Spain in winter,
-  # 09:02 in summer). Off the full hour, where GitHub delays scheduled runs the most.
+  # Notes dated today go live with this build, or with an earlier one after midnight in Spain.
+  # Off the full hour, where GitHub delays scheduled runs the most. Even so it starts hours
+  # late: 27 of 32 runs from 19 November to 21 December 2026 started after 09:00 UTC.
   schedule:
     - cron: "2 7 * * *"
 
