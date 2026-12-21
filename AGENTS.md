@@ -7,7 +7,7 @@ This is the source of [itejawi.com](https://itejawi.com), Ali Al-Itejawi's perso
 1. **Never name an employer.** No current or former employer, client, tenant, host or colleague, anywhere: pages, alt text, metadata, tests, commit messages.
 2. **Everything is true and checkable.** Do not invent, estimate or round up a number. A number that was measured on a date keeps its date.
 3. **The two project repos are private.** Do not link their code.
-4. **A merge to `main` publishes, and an agent may do it without asking** (Ali, 2026-12-21) once the whole gate and CI pass. Check rules 1 to 3 on the final diff first.
+4. **A merge to `main` publishes.** The agent that leads a change may merge its pull request without asking (Ali, 2026-12-21) once the whole gate, the required reviews and CI pass. Check rules 1 to 3 on the final diff first.
 5. **The homepage layout stays as it is** unless Ali asks for a change.
 6. **Post dates stay hidden** (`site.showDates` is `false`).
 7. **No third-party requests.** Fonts are self-hosted; a browser test fails if a page contacts another site. The one planned exception is the visitor counter in `src/lib/analytics.ts`, which is off.
