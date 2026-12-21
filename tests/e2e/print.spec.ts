@@ -31,3 +31,13 @@ test('a printed homepage shows the sections below the fold', async ({ page }) =>
     await expect(section).toHaveCSS('opacity', '1');
   }
 });
+
+test('a printed Daily Diff page shows its receipt, also before the reader has scrolled to it', async ({ page }) => {
+  await page.goto('/projects/daily-diff/');
+  // On screen the receipt waits inside the printer until it is scrolled to; paper cannot scroll.
+  const paper = page.locator('[data-printer-paper]');
+  await expect(paper).toHaveAttribute('data-loaded');
+  await page.emulateMedia({ media: 'print' });
+
+  await expect(paper).toHaveCSS('transform', 'none');
+});
