@@ -16,6 +16,21 @@ for (const path of pages) {
   });
 }
 
+for (const path of [
+  '/posts/evaluation-broke-search/',
+  '/posts/searchable-videos-on-one-mac/',
+  '/projects/brain/',
+  '/projects/daily-diff/',
+]) {
+  test(`article tables have padded cells and row borders on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const table = page.locator('.article-body table').first();
+    await expect(table.locator('td').first()).toHaveCSS('padding-top', '12px');
+    await expect(table.locator('td').first()).toHaveCSS('border-bottom-style', 'solid');
+    await expect(table.locator('th').first()).toHaveCSS('text-transform', 'uppercase');
+  });
+}
+
 test('reduced motion stops ticker and shows content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
