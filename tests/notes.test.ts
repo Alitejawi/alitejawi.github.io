@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { parse } from 'yaml';
 import { noteDate } from '../src/lib/note-date';
 import { dayIn, formatNo, isPublished, numberNotes, readMinutes } from '../src/lib/notes';
 
@@ -51,10 +53,15 @@ test('a note goes live on the Spanish calendar day of its date', () => {
   const live = (now: string) => isPublished(note, new Date(now), 'Europe/Madrid');
 
   expect(live('2026-11-23T23:59:00+01:00')).toBe(false);
-  // The morning deploy runs before 09:00; the day counts, not the hour.
+  // A build just after midnight includes the note even if its time is 09:00.
   expect(live('2026-11-24T00:01:00+01:00')).toBe(true);
   expect(live('2026-11-24T08:02:00+01:00')).toBe(true);
   expect(live('2027-01-01T12:00:00+01:00')).toBe(true);
+});
+
+test('the deploy workflow schedules two builds after midnight in Madrid', () => {
+  const workflow = parse(readFileSync(new URL('../.github/workflows/pages-deploy.yml', import.meta.url), 'utf8'));
+  expect(workflow.on.schedule).toEqual([{ cron: '17 23 * * *' }, { cron: '17 1 * * *' }]);
 });
 
 test('a draft never goes live, whatever its date', () => {

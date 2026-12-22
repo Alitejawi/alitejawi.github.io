@@ -183,6 +183,34 @@ const posting = published && {
     text-underline-offset: 0.2em;
   }
 
+  .article-body :global(table) {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+
+  .article-body :global(th),
+  .article-body :global(td) {
+    padding: 0.75rem 0.625rem;
+    border-bottom: 1px solid var(--mid-grey);
+    text-align: left;
+    vertical-align: top;
+    /* Break at spaces only, so short values such as "42%" never split. */
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .article-body :global(th) {
+    color: var(--dark-grey);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
   .article-body :global(:not(pre) > code) {
     padding: 0.0625rem 0.3125rem;
     border-radius: var(--radius-tag);

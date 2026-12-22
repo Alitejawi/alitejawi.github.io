@@ -44,7 +44,7 @@ commands:                         # optional: a "Commands used" receipt, shown o
 ---
 ```
 
-- **Scheduling.** A note with a future `date` can be merged at any time. It appears on that day with the first deploy after midnight in Spain. The deploy workflow is scheduled for 07:02 UTC, but GitHub starts it hours late: 27 of its 32 scheduled runs from 19 November to 21 December 2026 started after 09:00 UTC, so expect the afternoon or evening. To publish in the morning, start the workflow by hand.
+- **Scheduling.** A note with a future `date` can be merged at any time. It appears with the first successful deploy after midnight in Madrid on that date. The workflow is scheduled for 23:17 and 01:17 UTC. In Madrid that is 00:17 and 02:17 in winter, 01:17 and 03:17 in summer. GitHub can delay scheduled runs. If a due note is still missing, start the workflow by hand.
 - **Format.** No `# Title` line. Sections are `##` headings; the page numbers them and builds the contents list, so do not number them or write a contents list by hand.
 - **Tests.** The tests read the list of notes from the folder, scheduled ones included, so a scheduled note is checked when it is merged and not on the morning it is due. Drafts get the format checks only. A new note needs no test edits. Add a test only for facts that are specific to the note, as `tests/build.test.ts` does for the delete-lock note.
 - **Quotes.** Straight quotes in prose are published as curly quotes. A test that looks for text with an apostrophe has to allow for that.

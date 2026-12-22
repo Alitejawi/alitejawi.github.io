@@ -9,11 +9,11 @@ on:
       - README.md
       - LICENSE
 
-  # Notes dated today go live with this build, or with an earlier one after midnight in Spain.
-  # Off the full hour, where GitHub delays scheduled runs the most. Even so it starts hours
-  # late: 27 of 32 runs from 19 November to 21 December 2026 started after 09:00 UTC.
+  # At 23:17 UTC it is already the next day in Madrid. The second run gives
+  # scheduled notes another chance to go live if GitHub delays the first.
   schedule:
-    - cron: "2 7 * * *"
+    - cron: "17 23 * * *"
+    - cron: "17 1 * * *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

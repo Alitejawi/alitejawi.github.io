@@ -50,32 +50,4 @@ import { site } from '../../data/site';
   .project-demo p {
     margin: 0.5rem 0 0;
   }
-
-  :global(.article-body table) {
-    width: 100%;
-    margin: 1.5rem 0;
-    border-collapse: collapse;
-    font-size: var(--text-md);
-    line-height: 1.55;
-  }
-
-  :global(.article-body th),
-  :global(.article-body td) {
-    padding: 0.75rem 0.625rem;
-    border-bottom: 1px solid var(--mid-grey);
-    text-align: left;
-    vertical-align: top;
-    /* Break at spaces only, so short values such as "42%" never split. */
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  :global(.article-body th) {
-    color: var(--dark-grey);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
 </style>
